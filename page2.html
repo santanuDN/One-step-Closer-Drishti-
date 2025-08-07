@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Poem for Drishti</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(145deg, #f8e1f4, #e0f7ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .poem {
+      text-align: center;
+      color: #333;
+      font-size: 1.4em;
+      max-width: 90%;
+      line-height: 1.8;
+    }
+
+    .poem span {
+      display: block;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1.5s forwards;
+    }
+
+    .poem span:nth-child(1) { animation-delay: 1s; }
+    .poem span:nth-child(2) { animation-delay: 3s; }
+    .poem span:nth-child(3) { animation-delay: 5s; }
+    .poem span:nth-child(4) { animation-delay: 7s; }
+    .poem span:nth-child(5) { animation-delay: 9s; }
+    .poem span:nth-child(6) { animation-delay: 11s; }
+    .poem span:nth-child(7) { animation-delay: 13s; }
+    .poem span:nth-child(8) { animation-delay: 15s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .next-button {
+      margin-top: 40px;
+      padding: 12px 24px;
+      font-size: 1em;
+      background: #ffb6b9;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="poem">
+    <span>In the hush of every fading light,</span>
+    <span>I whisper your name to the stars each night.</span>
+    <span></span>
+    <span>Your eyes—two moons I dare not chase,</span>
+    <span>They hold galaxies I long to embrace.</span>
+    <span></span>
+    <span>If silence could speak, it would sigh your name,</span>
+    <span>In languages only our souls could claim.</span>
+    <span></span>
+    <span>Drishti, you're not just written in fate,</span>
+    <span>You're etched in every pause I wait.</span>
+  </div>
+
+  <button class="next-button" onclick="nextPage()">Next Surprise →</button>
+
+  <script>
+    function nextPage() {
+      // Link to your next page (Page 3)
+      window.location.href = "page3.html";
+    }
+  </script>
+</body>
+</html>

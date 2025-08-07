@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riddle of Drishti</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+      color: white;
+      font-family: 'Georgia', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .riddle {
+      font-size: 1.4em;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      width: 60%;
+      max-width: 300px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      background-color: #6dd5ed;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: black;
+      margin-top: 10px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    .message {
+      margin-top: 30px;
+      font-size: 1.2em;
+      opacity: 0;
+      transition: opacity 1s ease-in;
+    }
+
+    .message.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="riddle">
+    "I am not the moon, yet I hold its calm.<br>
+    I am not words, yet I speak in psalms.<br>
+    I see without speaking, I feel without sound,<br>
+    My name is yours, in meaning and bound.<br>
+    Who am I?"
+  </div>
+
+  <input type="text" id="answer" placeholder="Your answer here..." />
+  <br>
+  <button onclick="checkAnswer()">Reveal</button>
+
+  <div id="secretMessage" class="message"></div>
+
+  <script>
+    function checkAnswer() {
+      const userAnswer = document.getElementById("answer").value.trim().toLowerCase();
+      const messageBox = document.getElementById("secretMessage");
+
+      if (userAnswer === "drishti") {
+        messageBox.innerHTML = "👁️ Yes, it’s you — <b>Drishti</b>.<br> The only vision that makes sense in a world full of noise and blur.<br><i>You are the language my silence always understood.</i>";
+        messageBox.classList.add("show");
+      } else {
+        messageBox.innerHTML = "❓ Try again, love. The answer is closer than you think.";
+        messageBox.classList.add("show");
+      }
+    }
+  </script>
+
+</body>
+</html>

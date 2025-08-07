@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Letter I Never Sent…</title>
+  <style>
+    body {
+      background: linear-gradient(120deg, #fceff9, #e2f7f4);
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: left;
+    }
+
+    .letter-container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      width: 90%;
+      min-height: 300px;
+      font-size: 1.2em;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    #nextButton {
+      margin-top: 30px;
+      display: none;
+      padding: 10px 20px;
+      background-color: #f7a9a8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="letter-container" id="letter"></div>
+    <div style="text-align:center;">
+      <button id="nextButton" onclick="nextPage()">Next Surprise →</button>
+    </div>
+  </div>
+
+  <script>
+    const letterText = `Hey Drishti,
+
+I never really knew how to say this…
+But if the world ever blurred around me,
+your name is what helped me see again.
+
+I would want to show you a letter, But not now hehe…
+
+I never sent this letter…
+Because I’m still writing it in every quiet moment I think of you.
+
+You will receive it on the 31st day…. 🫶😽`;
+
+    let index = 0;
+    const speed = 40; // typing speed
+    const letterEl = document.getElementById("letter");
+    const button = document.getElementById("nextButton");
+
+    function typeWriter() {
+      if (index < letterText.length) {
+        letterEl.innerHTML += letterText.charAt(index);
+        index++;
+        setTimeout(typeWriter, speed);
+      } else {
+        button.style.display = "inline-block";
+      }
+    }
+
+    function nextPage() {
+      window.location.href = "page5.html"; // Update this if your next page has a different name
+    }
+
+    window.onload = typeWriter;
+  </script>
+</body>
+</html>
